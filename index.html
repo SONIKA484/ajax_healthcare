@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Healthcare Dashboard</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>
+            <i class="fas fa-hospital"></i>
+            Clinic Admin
+        </h2>
+
+        <ul>
+
+            <li>
+                <a href="#dashboard-section">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#appointment-section">
+                    <i class="fas fa-calendar-check"></i>
+                    Appointments
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <!-- Top Bar -->
+
+        <div class="topbar">
+
+            <h1>Healthcare Dashboard</h1>
+
+            <div class="admin-profile">
+
+                <i class="fas fa-user-circle"></i>
+
+                Clinic Administrator
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard Section -->
+
+        <div id="dashboard-section">
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <i class="fas fa-calendar-check"></i>
+
+                    <h3>Total Appointments</h3>
+
+                    <p id="totalAppointments">0</p>
+
+                </div>
+
+                <div class="card">
+
+                    <i class="fas fa-clock"></i>
+
+                    <h3>Pending</h3>
+
+                    <p id="pendingCount">0</p>
+
+                </div>
+
+                <div class="card">
+
+                    <i class="fas fa-check-circle"></i>
+
+                    <h3>Confirmed</h3>
+
+                    <p id="confirmedCount">0</p>
+
+                </div>
+
+                <div class="card">
+
+                    <i class="fas fa-times-circle"></i>
+
+                    <h3>Cancelled</h3>
+
+                    <p id="cancelledCount">0</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Appointment Section -->
+
+        <div id="appointment-section">
+
+            <div class="form-card">
+
+                <h2>Book Appointment</h2>
+
+                <form id="appointmentForm">
+
+                    <input type="hidden" id="id">
+                    <input type="hidden" id="csrf_token_field" value="">
+
+                    <input
+                        type="text"
+                        id="patient_name"
+                        placeholder="Patient Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="mobile"
+                        placeholder="Mobile Number"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="appointment_date"
+                        required
+                    >
+
+                    <input
+                        type="time"
+                        id="appointment_time"
+                        required
+                    >
+                    <select id="doctor_name" required>
+    <option value="" disabled selected>Select Doctor</option>
+    <option value="Dr. Abishek (Cardiologist)">Dr. Abishek (Cardiologist)</option>
+    <option value="Dr. Priyanga (Pediatrician)">Dr. Priyanga (Pediatrician)</option>
+    <option value="Dr. Vignesh (General Physician)">Dr. Vignesh (General Physician)</option>
+</select>
+
+                    <button type="submit">
+                        Save Appointment
+                    </button>
+
+                </form>
+
+                <div id="message"></div>
+
+            </div>
+
+            <div class="table-card">
+
+                <h2>Appointment List</h2>
+
+                <table>
+
+                    <thead>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Doctor</th>  <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+                    <tbody id="appointmentTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
